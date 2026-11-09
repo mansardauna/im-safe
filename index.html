@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <meta name="description" content="I'm Safe is a proposed family check-in and reunification service for emergencies. Designed for any mobile phone, with no app or internet required.">
+  <title>I'm Safe — A way back to each other</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f4ec;
+      --white: #fffefa;
+      --ink: #1d3028;
+      --muted: #63726a;
+      --green: #245c43;
+      --green-dark: #193f30;
+      --green-pale: #e8eee6;
+      --orange: #e78353;
+      --line: #dedfd5;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 23px;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: var(--serif); font-weight: 400; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(3.2rem, 7.3vw, 6.7rem);
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+    h1 em { color: var(--green); font-weight: 400; }
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+    h3 { margin-bottom: 9px; font-size: 1rem; line-height: 1.4; }
+    .lede { max-width: 570px; color: var(--muted); font-size: 1.12rem; }
+
+    .site-header { position: relative; z-index: 2; }
+    .nav {
+      display: flex;
+      min-height: 88px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+    }
+    .brand-mark svg { width: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      color: #43544a;
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .footer-link:hover { color: var(--green); }
+    .nav-links .nav-cta {
+      padding: 11px 18px;
+      border: 1px solid var(--green);
+      border-radius: 3px;
+      color: var(--green);
+    }
+    .nav-links .nav-cta:hover { background: var(--green); color: white; }
+
+    .hero {
+      display: grid;
+      min-height: 620px;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 4vw;
+      padding-block: 74px 92px;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-copy .lede { margin-bottom: 30px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+      border: 1px solid var(--green);
+      border-radius: 3px;
+      background: var(--green);
+      color: white;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button svg { width: 17px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 430px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 48% 48% 4px 4px;
+      background: #e5e9dd;
+      isolation: isolate;
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(36, 92, 67, .2);
+      border-radius: 50%;
+      content: "";
+    }
+    .hero-art::before { width: 350px; height: 350px; }
+    .hero-art::after { width: 440px; height: 440px; }
+    .sun {
+      position: absolute;
+      top: 54px;
+      right: 68px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #edac77;
+      opacity: .8;
+    }
+    .phone {
+      width: min(258px, 72%);
+      padding: 13px;
+      border: 1px solid rgba(29, 48, 40, .12);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 28px 75px rgba(29, 48, 40, .15);
+      transform: rotate(-3deg);
+    }
+    .phone-top { display: flex; justify-content: center; padding: 4px 0 15px; }
+    .speaker { width: 42px; height: 4px; border-radius: 8px; background: #d7dad2; }
+    .phone-screen { padding: 15px 13px 20px; border-radius: 12px; background: #f5f5ef; }
+    .sms-label { margin-bottom: 15px; color: #869087; font-size: .57rem; font-weight: 750; letter-spacing: .12em; text-align: center; }
+    .bubble {
+      width: fit-content;
+      max-width: 94%;
+      margin: 0 0 9px;
+      padding: 9px 11px;
+      border-radius: 12px 12px 12px 3px;
+      background: white;
+      color: #35463c;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+    .bubble.outgoing {
+      margin-left: auto;
+      border-radius: 12px 12px 3px 12px;
+      background: var(--green);
+      color: white;
+    }
+    .bubble strong { font-weight: 750; }
+    .phone-caption {
+      position: absolute;
+      right: 13px;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border: 1px solid rgba(29, 48, 40, .08);
+      border-radius: 3px;
+      background: var(--white);
+      box-shadow: 0 9px 30px rgba(29, 48, 40, .08);
+      font-size: .73rem;
+      font-weight: 700;
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #71a978; }
+
+    .trust-strip { border-block: 1px solid var(--line); }
+    .trust-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-block: 23px;
+    }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; color: #43544a; font-size: .86rem; font-weight: 650; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-icon { color: var(--green); font-size: 1rem; }
+
+    section { scroll-margin-top: 30px; }
+    .problem { padding-block: 120px; }
+    .problem-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 12vw; }
+    .problem h2 { max-width: 420px; }
+    .problem-copy { padding-top: 7px; }
+    .problem-copy p { margin-bottom: 20px; color: var(--muted); }
+    .problem-note {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      padding: 19px 21px;
+      border-left: 3px solid var(--orange);
+      background: #efeee5;
+      color: #35463c;
+      font-size: .9rem;
+    }
+    .problem-note strong { display: block; margin-bottom: 2px; color: var(--ink); }
+
+    .solution { padding-block: 100px 110px; background: var(--green-dark); color: white; }
+    .solution .eyebrow { color: #c9dbc9; }
+    .solution .eyebrow::before { background: var(--orange); }
+    .solution h2 { max-width: 680px; }
+    .solution-intro { max-width: 660px; margin-bottom: 55px; color: #c5d1c8; font-size: 1.04rem; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.25); }
+    .step { min-height: 190px; padding: 24px 24px 0 0; }
+    .step + .step { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
+    .step-number { display: block; margin-bottom: 30px; color: #e9a47a; font-family: var(--serif); font-size: 1.25rem; }
+    .step h3 { color: white; font-size: 1.03rem; }
+    .step p { margin-bottom: 0; color: #c5d1c8; font-size: .87rem; }
+
+    .privacy { padding-block: 120px; }
+    .privacy-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 11vw; align-items: start; }
+    .privacy-copy .lede { font-size: 1rem; }
+    .privacy-list { border-top: 1px solid var(--line); }
+    .privacy-item { display: grid; grid-template-columns: 42px 1fr; gap: 17px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .privacy-number { color: var(--orange); font-family: var(--serif); font-size: 1.2rem; }
+    .privacy-item p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+
+    .pilot { padding-block: 90px; background: #e9ede4; }
+    .pilot-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; }
+    .pilot h2 { max-width: 650px; margin-bottom: 14px; font-size: clamp(2.25rem, 4vw, 3.4rem); }
+    .pilot p:not(.eyebrow) { max-width: 640px; margin-bottom: 0; color: var(--muted); }
+    .pilot .button { white-space: nowrap; }
+
+    footer { padding-block: 30px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: .79rem; }
+    .footer-link { color: var(--green); font-size: .83rem; font-weight: 700; text-decoration: none; }
+    .footer-note { padding-top: 10px; color: #879088; font-size: .72rem; }
+
+    @media (max-width: 800px) {
+      .hero { min-height: auto; grid-template-columns: 1fr  .82fr; gap: 25px; padding-block: 66px 72px; }
+      .hero-art { min-height: 350px; }
+      .problem-grid, .privacy-grid { gap: 7vw; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step { min-height: 170px; padding-bottom: 22px; }
+      .step:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+      .step:nth-child(4) { border-top: 1px solid rgba(255,255,255,.2); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 36px, 440px); }
+      .nav { min-height: 72px; }
+      .nav-links { gap: 17px; }
+      .nav-links a { font-size: .78rem; }
+      .nav-links a:first-child, .nav-links a:nth-child(2) { display: none; }
+      .nav-links .nav-cta { padding: 9px 12px; }
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 63px 60px; }
+      h1 { max-width: 510px; font-size: clamp(3.25rem, 15vw, 5rem); }
+      .hero-copy .lede { font-size: 1rem; }
+      .hero-art { min-height: 350px; }
+      .sun { right: 38px; }
+      .problem, .privacy { padding-block: 78px; }
+      .problem-grid, .privacy-grid { grid-template-columns: 1fr; gap: 18px; }
+      .solution { padding-block: 78px; }
+      .solution-intro { margin-bottom: 35px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step { min-height: 205px; padding-right: 15px; }
+      .step + .step { padding-left: 15px; }
+      .step:nth-child(3) { padding-left: 0; }
+      .pilot { padding-block: 70px; }
+      .pilot-inner { grid-template-columns: 1fr; gap: 25px; }
+      .pilot .button { width: fit-content; }
+      .trust-inner { grid-template-columns: 1fr; gap: 13px; padding-block: 18px; }
+      .trust-item { justify-content: flex-start; font-size: .82rem; }
+      .trust-item + .trust-item { border-left: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="I'm Safe home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        I'm Safe
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#our-approach">Our approach</a>
+        <a class="nav-cta" href="mailto:olaomansur@gmail.com?subject=I'm%20Safe%20-%20let's%20talk">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A family check-in service for emergencies</p>
+        <h1 id="hero-title">A way back <em>to each other.</em></h1>
+        <p class="lede">When disaster separates families, a simple check-in can help them find one another. I'm Safe is being designed to work on any mobile phone—even without internet.</p>
+        <div class="actions">
+          <a class="button" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:olaomansur@gmail.com?subject=I'm%20Safe%20-%20let's%20talk">Talk about a pilot <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a basic phone showing a family safety check-in by text message">
+        <span class="sun" aria-hidden="true"></span>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-top"><span class="speaker"></span></div>
+          <div class="phone-screen">
+            <div class="sms-label">MESSAGES</div>
+            <div class="bubble">I'm Safe: Reply with your status.<br>1 Safe&nbsp;&nbsp; 2 Need help</div>
+            <div class="bubble outgoing">1</div>
+            <div class="bubble">You're checked in as <strong>Safe.</strong><br>Location: Muna Camp</div>
+            <div class="bubble outgoing">Looking for my sister</div>
+            <div class="bubble">Your search is saved. We'll send an SMS if there's a match.</div>
+          </div>
+        </div>
+        <div class="phone-caption"><span class="status-dot"></span> No app. No data needed.</div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="Service design principles">
+      <div class="trust-inner wrap">
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◉</span> Any mobile phone</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌁</span> USSD and SMS, no internet</div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span> Free for affected people</div>
+      </div>
+    </div>
+
+    <section class="problem wrap" aria-labelledby="problem-title">
+      <div class="problem-grid">
+        <div>
+          <p class="eyebrow">The moments after displacement</p>
+          <h2 id="problem-title">Not knowing is its own kind of emergency.</h2>
+        </div>
+        <div class="problem-copy">
+          <p>After a flood, conflict or sudden displacement, families can be scattered across camps, host communities and hospitals in a matter of hours. People may lose their phones, run out of battery or have no mobile data.</p>
+          <p>Finding one another can mean days of searching on foot or relying on word of mouth. Meanwhile, responders need a clearer picture of who is safe, who needs help and which searches remain unresolved.</p>
+          <div class="problem-note">
+            <span aria-hidden="true">↗</span>
+            <div><strong>Designed for the first days of a crisis</strong>A small, accessible check-in that can complement the work of humanitarian responders and family-tracing services.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution" id="how-it-works" aria-labelledby="solution-title">
+      <div class="wrap">
+        <p class="eyebrow">Simple by design</p>
+        <h2 id="solution-title">A check-in. A search. A chance to reconnect.</h2>
+        <p class="solution-intro">I'm Safe is a proposed USSD and SMS service for emergency settings. No smartphone, app or mobile data required. People can use a short code on a basic phone, or get help registering in person.</p>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <h3>Check in</h3>
+            <p>Choose “Safe” or “Need help” and share a name and current location.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <h3>Look for someone</h3>
+            <p>Leave a search for a missing family member using their phone number and, optionally, name.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <h3>Get a match by SMS</h3>
+            <p>If a relative checks in or is registered, a notification can help both sides connect.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">04</span>
+            <h3>Support people without phones</h3>
+            <p>Trained volunteers can assist with registration and connect sensitive cases to protection teams.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy wrap" id="our-approach" aria-labelledby="privacy-title">
+      <div class="privacy-grid">
+        <div class="privacy-copy">
+          <p class="eyebrow">People first, always</p>
+          <h2 id="privacy-title">Safety includes protecting personal information.</h2>
+          <p class="lede">Family tracing involves sensitive details. Privacy and safeguarding are part of the design from the start—not an afterthought.</p>
+        </div>
+        <div class="privacy-list">
+          <article class="privacy-item">
+            <span class="privacy-number">01</span>
+            <div><h3>Share only what is needed</h3><p>Collect the minimum information required to support check-ins and searches, with consent recorded.</p></div>
+          </article>
+          <article class="privacy-item">
+            <span class="privacy-number">02</span>
+            <div><h3>Keep location details private</h3><p>Location details are intended for matched relatives—not a public directory.</p></div>
+          </article>
+          <article class="privacy-item">
+            <span class="privacy-number">03</span>
+            <div><h3>Refer sensitive cases</h3><p>Unresolved or protection-sensitive cases should be referred to established family-tracing and protection services.</p></div>
+          </article>
+          <article class="privacy-item">
+            <span class="privacy-number">04</span>
+            <div><h3>Delete data after the emergency</h3><p>Records are planned to be retained only as long as needed for the emergency response, in line with applicable data-protection guidance.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot" aria-labelledby="pilot-title">
+      <div class="pilot-inner wrap">
+        <div>
+          <p class="eyebrow">Early-stage project · Nigeria first</p>
+          <h2 id="pilot-title">Built with responders and communities, not just for them.</h2>
+          <p>I'm Safe is at an early stage and has not yet been piloted. The next step is to listen, test the service on basic phones and work with local responders on safe referral pathways before any live deployment.</p>
+        </div>
+        <a class="button" href="mailto:olaomansur@gmail.com?subject=I'm%20Safe%20-%20pilot%20conversation">Explore a pilot <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <a class="brand" href="#" aria-label="I'm Safe home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        I'm Safe
+      </a>
+      <p>A project led by Abdulrahman Monsur · Nigeria</p>
+      <a class="footer-link" href="mailto:olaomansur@gmail.com">olaomansur@gmail.com</a>
+    </div>
+    <div class="footer-note">I'm Safe is an early-stage project, not an active emergency or family-tracing service. In an emergency, contact local responders.</div>
+  </footer>
+</body>
+</html>
